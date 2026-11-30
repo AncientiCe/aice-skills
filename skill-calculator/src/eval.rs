@@ -1,9 +1,10 @@
-//! Natural-language pre-processor + meval evaluator.
+//! Natural-language pre-processor + arithmetic evaluator.
 //!
 //! Converts voice-friendly phrases like `"15 percent of 240"` and `"32 fahrenheit
 //! to celsius"` into a numeric value, falling back to a direct expression evaluator
 //! for plain math like `"2 * (3 + 4)"`.
 
+use crate::expr;
 use crate::types::CalculatorSkillError;
 
 /// Evaluate a natural-language or symbolic math expression.
@@ -19,9 +20,8 @@ pub fn evaluate(raw: &str) -> Result<f64, CalculatorSkillError> {
     if let Some(value) = try_percent_of(&normalized) {
         return finite(value);
     }
-    let expr = symbolic(&normalized);
-    let value: f64 =
-        meval::eval_str(&expr).map_err(|err| CalculatorSkillError::ParseError(err.to_string()))?;
+    let symbols = symbolic(&normalized);
+    let value = expr::eval(&symbols).map_err(CalculatorSkillError::ParseError)?;
     finite(value)
 }
 
@@ -54,7 +54,7 @@ pub(crate) fn normalize(raw: &str) -> String {
     s.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-/// Replace voice tokens with symbolic operators that meval can parse.
+/// Replace voice tokens with symbolic operators that [`expr::eval`] can parse.
 ///
 /// Longer phrases must be replaced before shorter ones to avoid the shorter
 /// match consuming a substring of a longer one (e.g. " power " inside

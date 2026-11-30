@@ -8,7 +8,6 @@ description = "Calculator skill: evaluate math expressions and natural-language 
 async-trait = "0.1"
 thiserror = "1.0"
 metrics = "0.21"
-meval = "0.2"
 
 [dev-dependencies]
 tokio = { version = "1", features = ["rt", "macros"] }

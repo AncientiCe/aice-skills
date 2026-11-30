@@ -49,7 +49,7 @@ against a locally hosted Ollama model.
 | `skill-currency` | Frankfurter | yes | FX conversion |
 | `skill-dictionary` | dictionaryapi.dev | yes | Word definitions |
 | `skill-translate` | local Ollama | no | Local-LLM translation |
-| `skill-calculator` | `meval` | no | Offline expression eval |
+| `skill-calculator` | none | no | Offline expression eval |
 | `skill-unit-conversion` | local tables | no | Length, mass, volume, temperature, … |
 | `skill-news-headlines` | NewsData.io | yes | Topic headlines + opt-in streaming summaries |
 | `skill-sports-live` | TheSportsDB | yes | Live scores |

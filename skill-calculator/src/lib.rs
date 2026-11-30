@@ -1,6 +1,7 @@
 //! Calculator skill: local expression evaluation, no network.
 
 mod eval;
+mod expr;
 mod types;
 
 pub use types::{CalculatorResult, CalculatorSkill, CalculatorSkillError};
